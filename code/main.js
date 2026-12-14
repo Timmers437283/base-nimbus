@@ -256,21 +256,19 @@ function startfull(el){
   hzdock.dataset.side=dockel.dataset.side
   document.body.classList.add('gamefull')
   el.querySelector('header').onmouseleave=e=>{if(e.relatedTarget!==hztop)document.body.classList.remove('showtop')}
-  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})
 }
 function endfull(){
   if(!fullwin)return
   fullwin.classList.remove('full')
   fullwin=null
   document.body.classList.remove('gamefull','showtop','showdock')
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
 }
 hztop.onmouseenter=()=>document.body.classList.add('showtop')
 hztop.onmouseleave=e=>{if(!fullwin||!fullwin.querySelector('header').contains(e.relatedTarget))document.body.classList.remove('showtop')}
 hzdock.onmouseenter=()=>document.body.classList.add('showdock')
 hzdock.onmouseleave=e=>{if(!dockel.contains(e.relatedTarget))document.body.classList.remove('showdock')}
 dockel.addEventListener('mouseleave',e=>{if(e.relatedTarget!==hzdock)document.body.classList.remove('showdock')})
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)endfull()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')endfull()})
 const snapbox=document.getElementById('snap')
 function snapzone(x,y){
   if(y<=6)return'max'
