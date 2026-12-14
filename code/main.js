@@ -236,14 +236,42 @@ function mkwin(key,title,w,h,cls){
   el.innerHTML='<header><button class="x" aria-label="Close"></button><button class="m" aria-label="Maximize"></button><b></b></header><div class="body"></div>'+
     ['n','s','e','w','ne','nw','se','sw'].map(d=>'<i class="rz rz-'+d+'" data-d="'+d+'"></i>').join('')
   el.querySelector('b').textContent=title
-  el.querySelector('.x').onclick=()=>{el.remove();delete wins[key];markrun();if(key==='airdrop')over.innerHTML=''}
-  el.querySelector('.m').onclick=()=>{if(el.dataset.pre)unsnap(el,0);else el.classList.toggle('max')}
+  el.querySelector('.x').onclick=()=>{if(fullwin===el)endfull();el.remove();delete wins[key];markrun();if(key==='airdrop')over.innerHTML=''}
+  el.querySelector('.m').onclick=()=>{
+    if(el.classList.contains('game')){if(fullwin===el)endfull();else startfull(el);return}
+    if(el.dataset.pre)unsnap(el,0);else el.classList.toggle('max')
+  }
   el.addEventListener('pointerdown',()=>focuswin(el),true)
   dragwin(el.querySelector('header'),el)
   sizewin(el)
   focuswin(el);document.body.appendChild(el);wins[key]=el;markrun()
   return el.querySelector('.body')
 }
+let fullwin=null
+const hztop=document.createElement('div'),hzdock=document.createElement('div')
+hztop.id='hztop';hzdock.id='hzdock'
+document.body.append(hztop,hzdock)
+function startfull(el){
+  fullwin=el
+  el.classList.add('full')
+  hzdock.dataset.side=dockel.dataset.side
+  document.body.classList.add('gamefull')
+  el.querySelector('header').onmouseleave=e=>{if(e.relatedTarget!==hztop)document.body.classList.remove('showtop')}
+  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})
+}
+function endfull(){
+  if(!fullwin)return
+  fullwin.classList.remove('full')
+  fullwin=null
+  document.body.classList.remove('gamefull','showtop','showdock')
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+}
+hztop.onmouseenter=()=>document.body.classList.add('showtop')
+hztop.onmouseleave=e=>{if(!fullwin||!fullwin.querySelector('header').contains(e.relatedTarget))document.body.classList.remove('showtop')}
+hzdock.onmouseenter=()=>document.body.classList.add('showdock')
+hzdock.onmouseleave=e=>{if(!dockel.contains(e.relatedTarget))document.body.classList.remove('showdock')}
+dockel.addEventListener('mouseleave',e=>{if(e.relatedTarget!==hzdock)document.body.classList.remove('showdock')})
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)endfull()})
 const snapbox=document.getElementById('snap')
 function snapzone(x,y){
   if(y<=6)return'max'
