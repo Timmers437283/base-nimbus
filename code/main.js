@@ -238,8 +238,7 @@ function mkwin(key,title,w,h,cls){
   el.querySelector('b').textContent=title
   el.querySelector('.x').onclick=()=>{if(fullwin===el)endfull();el.remove();delete wins[key];markrun();if(key==='airdrop')over.innerHTML=''}
   el.querySelector('.m').onclick=()=>{
-    if(el.classList.contains('game')){if(fullwin===el)endfull();else startfull(el);return}
-    if(el.dataset.pre)unsnap(el,0);else el.classList.toggle('max')
+    if(fullwin===el)endfull();else startfull(el)
   }
   el.addEventListener('pointerdown',()=>focuswin(el),true)
   dragwin(el.querySelector('header'),el)
