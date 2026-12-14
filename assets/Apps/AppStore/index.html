@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppStore</title>
+<link rel="stylesheet" href="../../../code/style.css">
+<style>body{background:var(--pine)}body{background:#f7f6f4;color:#1b1b1f}.pane h1{margin-bottom:12px}@media(max-width:560px){.side{width:110px}.pane{padding:16px}}</style>
+</head>
+<body>
+<div class="store"><nav class="side"><button data-t="find">Discover</button><button data-t="have">Installed</button></nav><div class="pane"></div></div>
+<script>
+const os=parent.Nimbus,ROOT=new URL('../../../',location.href)
+const at=p=>new URL(p.replace(/^(\.\.\/|\/)+/,''),ROOT).href
+const pane=document.querySelector('.pane'),tabs=document.querySelectorAll('.side button')
+function el(tag,cls,text){const n=document.createElement(tag);n.className=cls||'';if(text)n.textContent=text;return n}
+function paint(tab){
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===tab))
+  pane.textContent=''
+  pane.append(el('h1','',tab==='find'?'Discover':'Installed'))
+  Object.values(os.apps).filter(a=>a.id!=='appstore'&&(tab==='find'||os.installed(a.id))).forEach(a=>{
+    const row=el('div','row'),img=el('img'),info=el('div'),btn=el('button','get',os.installed(a.id)?'Open':'Get')
+    img.src=at(a.icon);img.alt=''
+    info.append(el('b','',a.title),el('small','',a.blurb||''))
+    btn.onclick=()=>{if(os.installed(a.id))os.open(a.id);else{os.install(a.id);btn.textContent='Open'}}
+    row.append(img,info,btn);pane.append(row)
+  })
+}
+tabs.forEach(b=>b.onclick=()=>paint(b.dataset.t))
+paint('find')
+</script>
+</body>
+</html>

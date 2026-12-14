@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam</title>
+<link rel="stylesheet" href="../../../code/style.css">
+<style>body{background:var(--pine)}</style>
+</head>
+<body>
+
+<script>
+const os=parent.Nimbus,ROOT=new URL('../../../',location.href)
+const at=p=>new URL(p.replace(/^(\.\.\/|\/)+/,''),ROOT).href
+let gamesp=null
+function loadgames(){
+  if(!gamesp)gamesp=fetch(at('lists/games.json'),{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>(d.games||[]).map(g=>({...g,cover:at(g.cover),url:at(g.url)})))
+  return gamesp
+}
+function tilt(card){
+  card.addEventListener('pointermove',e=>{
+    const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5
+    card.style.transform='perspective(640px) rotateY('+x*14+'deg) rotateX('+-y*14+'deg) scale(1.04)'
+  })
+  card.addEventListener('pointerleave',()=>{card.style.transform=''})
+}
+function opensteam(){
+  const body=document.body
+  body.innerHTML='<div class="steam"><nav class="rail"><img src="icon.png" alt=""><button class="on" data-m="all"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Store</button><button data-m="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Web</button></nav><div class="main"><div class="top"><h1>Games</h1><input type="search" placeholder="Search games" aria-label="Search games"></div><div class="feed"></div></div></div>'
+  const feed=body.querySelector('.feed'),find=body.querySelector('input'),heads=body.querySelector('h1'),btns=body.querySelectorAll('.rail button')
+  let mode='all',list=[],pick=null
+  function paint(){
+    const q=find.value.trim().toLowerCase()
+    const shown=list.filter(g=>(mode==='all'||g.tags&&g.tags.Webport)&&g.title.toLowerCase().includes(q))
+    heads.textContent=mode==='all'?'Games':'Web-ports'
+    feed.textContent=''
+    if(pick&&!q&&mode==='all'){
+      const h=document.createElement('div');h.className='hero';h.style.setProperty('--bg','url("'+pick.cover+'")')
+      h.innerHTML='<img alt=""><div><h2></h2><button class="play">Play</button></div>'
+      h.querySelector('img').src=pick.cover;h.querySelector('h2').textContent=pick.title
+      h.querySelector('.play').onclick=()=>os.play(pick)
+      feed.appendChild(h)
+    }
+    if(!shown.length){feed.insertAdjacentHTML('beforeend','<p class="note">Nothing matches that.</p>');return}
+    const grid=document.createElement('div');grid.className='grid'
+    shown.forEach(g=>{
+      const c=document.createElement('div');c.className='card';c.tabIndex=0
+      c.innerHTML='<div class="art"><img alt=""></div><p></p>'
+      const im=c.querySelector('img')
+      im.onerror=()=>{
+        im.remove()
+        const f=document.createElement('div');f.className='ph';f.textContent=g.title.trim().charAt(0).toUpperCase()
+        c.querySelector('.art').prepend(f)
+      }
+      im.src=g.cover;c.querySelector('p').textContent=g.title
+      if(g.tags&&g.tags.Webport)c.querySelector('.art').insertAdjacentHTML('beforeend','<em>Web-port</em>')
+      c.onclick=()=>os.play(g)
+      c.onkeydown=e=>{if(e.key==='Enter')os.play(g)}
+      tilt(c);grid.appendChild(c)
+    })
+    feed.appendChild(grid)
+  }
+  btns.forEach(b=>b.onclick=()=>{mode=b.dataset.m;btns.forEach(x=>x.classList.toggle('on',x===b));paint()})
+  find.oninput=paint
+  loadgames().then(d=>{list=d;pick=d[Math.floor(Math.random()*d.length)];paint()}).catch(()=>{
+    feed.innerHTML='<p class="note">Could not load lists/games.json. Serve the folder over http instead of opening the file directly.</p>'
+  })
+}
+
+opensteam()
+</script>
+</body>
+</html>

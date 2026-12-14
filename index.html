@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="code/style.css">
+<script src="code/cloaks.js"></script>
+</head>
+<body class="locked">
+<div id="desk"><div id="icons"></div></div>
+<div id="clock"><span id="ct">00:00</span><div><div id="bb" hidden><i><b></b></i><span></span></div><span id="cd"></span></div></div>
+<nav id="dock" data-side="bottom">
+  <i id="grip" aria-label="Move dock"></i>
+  <button id="launch" aria-label="All apps" data-name="All apps"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
+  <div id="dapps"></div>
+</nav>
+<div id="hint" hidden></div>
+<div id="snap" hidden></div>
+<div id="all" hidden>
+  <input id="find" type="text" placeholder="Search apps" autocomplete="off" spellcheck="false">
+  <div id="allgrid"></div>
+</div>
+<div id="dim"></div>
+<div id="lock">
+  <div id="face"><span id="bigtime">00:00</span><b id="gl"></b><b id="gr"></b></div>
+  <div id="cue"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg>press Enter</div>
+</div>
+<script src="code/main.js"></script>
+</body>
+</html>

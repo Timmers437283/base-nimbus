@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WallpaperEngine</title>
+<link rel="stylesheet" href="../../../code/style.css">
+<style>body{background:var(--pine)}</style>
+</head>
+<body>
+
+<script>
+const os=parent.Nimbus,ROOT=new URL('../../../',location.href)
+const at=p=>new URL(p.replace(/^(\.\.\/|\/)+/,''),ROOT).href
+let wallsp=null
+function loadwalls(){
+  if(!wallsp){
+    const pull=(url,key,kind)=>fetch(at(url),{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>(d[key]||[]).map(x=>({title:x.title,link:x.link,kind:kind})))
+    wallsp=Promise.all([pull('lists/videos.json','videos','live'),pull('lists/stills.json','stills','still').catch(()=>[])]).then(parts=>parts[0].concat(parts[1]))
+  }
+  return wallsp
+}
+function shorttitle(t){return t.replace(/\s+Live Wallpapers?$/i,'')}
+function openwall(){
+  const body=document.body
+  body.innerHTML='<div class="wall"><div class="now"><div><small>Now playing</small><b></b></div><button class="reset">Reset</button></div><div class="tiles"></div></div>'
+  const tiles=body.querySelector('.tiles'),label=body.querySelector('.now b'),home='assets/Wallpapers/sequoia.jpg'
+  let cur=os.recall('wall',null),list=[]
+  function mark(){
+    const eff=cur||home
+    tiles.querySelectorAll('.tile').forEach(t=>t.classList.toggle('on',t.dataset.link===eff))
+    const it=list.find(x=>x.link===eff)
+    label.textContent=cur?(it?shorttitle(it.title):'Custom'):'Default (Sequoia)'
+  }
+  function heading(txt){
+    const h=document.createElement('h3');h.textContent=txt;tiles.appendChild(h)
+  }
+  function tile(item){
+    const t=document.createElement('div');t.className='tile';t.tabIndex=0;t.dataset.link=item.link
+    t.innerHTML='<div class="shot"></div><p></p>'
+    const shot=t.querySelector('.shot')
+    if(item.kind==='live'){
+      const v=document.createElement('video')
+      v.muted=true;v.loop=true;v.preload='metadata';v.setAttribute('playsinline','');v.src=at(item.link)+'#t=0.5'
+      v.onerror=()=>{v.remove();shot.classList.add('bad')}
+      t.onmouseenter=()=>v.play().catch(()=>{})
+      t.onmouseleave=()=>{v.pause()}
+      shot.appendChild(v)
+    }else{
+      const im=document.createElement('img');im.alt='';im.src=at(item.link);shot.appendChild(im)
+    }
+    t.querySelector('p').textContent=shorttitle(item.title)
+    shot.insertAdjacentHTML('beforeend','<em>Active</em>')
+    const go=()=>{cur=item.link;os.setWall(item);mark()}
+    t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter')go()}
+    return t
+  }
+  body.querySelector('.reset').onclick=()=>{cur=null;os.setWall(null);mark()}
+  mark()
+  loadwalls().then(d=>{
+    list=d
+    heading('Live');d.filter(x=>x.kind==='live').forEach(x=>tiles.appendChild(tile(x)))
+    heading('Still');d.filter(x=>x.kind==='still').forEach(x=>tiles.appendChild(tile(x)))
+    mark()
+  }).catch(()=>{
+    tiles.insertAdjacentHTML('beforeend','<p class="note">Could not load lists/videos.json. Serve the folder over http instead of opening the file directly.</p>')
+  })
+}
+
+openwall()
+</script>
+</body>
+</html>

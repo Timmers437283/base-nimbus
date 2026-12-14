@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<link rel="stylesheet" href="../../../code/style.css">
+<style>
+body{background:#08090d;display:flex;font-size:14px}
+nav{width:88px;flex:none;padding:18px 9px;display:flex;flex-direction:column;gap:6px;border-right:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.015);overflow:auto}
+nav button{border:1px solid transparent;background:none;border-radius:14px;padding:11px 0 9px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#9aa3b2;transition:background .15s,color .15s}
+nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{color:#fff;background:rgba(255,255,255,.05)}
+nav button.on{color:#fff;background:rgba(61,155,255,.14);border-color:rgba(61,155,255,.5)}
+nav button.on svg{stroke:var(--blue)}
+main{flex:1;min-width:0;overflow:auto;padding:26px 30px 34px}
+h1{font-size:28px;letter-spacing:-.02em;font-weight:700;margin-bottom:20px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.card h2 svg{width:16px;height:16px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:#8a93a3;font-size:12.5px;line-height:1.5}
+.row2{display:flex;gap:14px}
+.row2>.card{flex:1;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row2>.card h2{margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.05)}
+.seg button{flex:1;min-width:84px;border:1px solid transparent;background:none;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;color:#aab2c0;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s}
+.seg button img{width:18px;height:18px;object-fit:contain}
+.seg button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.seg button.on{color:#fff;background:rgba(61,155,255,.2);border-color:rgba(61,155,255,.65)}
+.line{display:flex;align-items:center;gap:14px;padding:6px 0}
+.line+.line{border-top:1px solid rgba(255,255,255,.06);margin-top:6px;padding-top:12px}
+.line label{width:130px;flex:none;color:#cfd5e0}
+.line output{width:36px;text-align:right;color:#8a93a3;font-variant-numeric:tabular-nums;font-size:12.5px}
+.sw{width:44px;height:26px;border-radius:99px;border:0;background:rgba(255,255,255,.16);position:relative;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--blue)}
+.sw.on::after{transform:translateX(18px)}
+.key{min-width:70px;height:34px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.07);font-weight:600;padding:0 16px}
+.key.wait{border-color:var(--blue);color:var(--blue)}
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.wt{cursor:pointer;border:0;background:none;padding:0;text-align:left;color:inherit}
+.wt .shot{aspect-ratio:16/10;border-radius:12px;overflow:hidden;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s;background:#111}
+.wt:hover .shot{outline-color:rgba(255,255,255,.25)}
+.wt.on .shot{outline-color:var(--blue)}
+.wt img{width:100%;height:100%;object-fit:cover;display:block}
+.wt p{margin-top:7px;font-size:12.5px;color:#cfd5e0}
+.btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:10px;padding:8px 16px;font-weight:600}
+.btn:hover{background:rgba(255,255,255,.11)}
+.btn.warn{border-color:rgba(255,95,87,.5);color:#ff8f88}
+.approw{display:flex;align-items:center;gap:14px;padding:10px 0}
+.approw+.approw{border-top:1px solid rgba(255,255,255,.06)}
+.approw img{width:40px;height:40px;border-radius:22.5%}
+.approw div{flex:1}
+.approw small{display:block;color:#8a93a3;font-size:12px}
+.approw .seg{flex-wrap:nowrap}
+.approw .seg button{min-width:0;padding:6px 12px;font-size:12px}
+@media(max-width:620px){nav{width:68px}main{padding:18px}.row2{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<nav id="tabs"></nav>
+<main><h1 id="ttl"></h1><div id="panel"></div></main>
+<script>
+const os=parent.Nimbus,ROOT=new URL('../../../',location.href)
+const at=p=>new URL(p.replace(/^(\.\.\/|\/)+/,''),ROOT).href
+const panel=document.getElementById('panel'),ttl=document.getElementById('ttl'),tabs=document.getElementById('tabs')
+const glyph={
+  dock:'<rect x="3" y="14" width="18" height="6" rx="2"/><path d="M8 10h8"/>',
+  walls:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>',
+  system:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  privacy:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><circle cx="12" cy="11" r="2"/>',
+  apps:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  key:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h.01M11 12h.01M15 12h.01"/>',
+  exit:'<path d="M15 4h4v16h-4M3 12h11m-4-4 4 4-4 4"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  sound:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  move:'<path d="M12 3v18M3 12h18"/>'
+}
+function svg(name){return '<svg viewBox="0 0 24 24">'+glyph[name]+'</svg>'}
+function h(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
+function card(icon,title){
+  const c=h('div','card'),t=h('h2');t.innerHTML=icon?svg(icon):''
+  t.append(document.createTextNode(title));c.appendChild(t);return c
+}
+function seg(list,current,pick){
+  const box=h('div','seg')
+  list.forEach(o=>{
+    const b=h('button','',o.name)
+    if(o.icon){const im=h('img');im.src=at(o.icon);im.alt='';b.prepend(im)}
+    b.classList.toggle('on',o.id===current)
+    b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pick(o.id)}
+    box.appendChild(b)
+  })
+  return box
+}
+function range(label,min,max,val,fn){
+  const line=h('div','line'),lb=h('label','',label),inp=h('input'),out=h('output','',val)
+  inp.type='range';inp.min=min;inp.max=max;inp.value=val
+  inp.oninput=()=>{out.textContent=inp.value;fn(+inp.value)}
+  line.append(lb,inp,out);return line
+}
+function toggle(on,fn){
+  const b=h('button','sw'+(on?' on':''))
+  b.onclick=()=>{b.classList.toggle('on');fn(b.classList.contains('on'))}
+  return b
+}
+const views={
+  dock(){
+    const a=card('dock','Position')
+    a.append(seg([{id:'bottom',name:'Bottom'},{id:'left',name:'Left'},{id:'right',name:'Right'},{id:'top',name:'Top'}],os.dockside(),s=>os.setDock(s)))
+    const b=card('move','Icon size')
+    b.append(range('Size',36,72,os.docksize(),n=>os.setDockSize(n)))
+    const c=card('','Tips')
+    const p=h('p','','Drag the handle on the dock to any edge of the screen. Drag an app off the dock to leave it on the desktop, or drag a desktop icon onto the dock to pin it. Ctrl+F opens every app with search.')
+    c.append(p)
+    return[a,b,c]
+  },
+  walls(){
+    const a=card('walls','Still wallpapers'),grid=h('div','walls')
+    a.appendChild(grid)
+    const cur=os.recall('wall',null)||'assets/Wallpapers/sequoia.jpg'
+    fetch(at('lists/stills.json')).then(r=>r.json()).then(d=>{
+      d.stills.forEach(s=>{
+        const t=h('button','wt'+(s.link===cur?' on':'')),shot=h('div','shot'),im=h('img')
+        im.src=at(s.link);im.alt='';shot.appendChild(im)
+        t.append(shot,h('p','',s.title))
+        t.onclick=()=>{grid.querySelectorAll('.wt').forEach(x=>x.classList.remove('on'));t.classList.add('on');os.setWall({title:s.title,link:s.link,kind:'still'})}
+        grid.appendChild(t)
+      })
+    }).catch(()=>{grid.textContent='Could not load lists/stills.json'})
+    const b=card('','Live wallpapers')
+    const go=h('button','btn','Open Wallpaper Engine')
+    go.onclick=()=>{if(!os.installed('wallpaperengine'))os.install('wallpaperengine');os.open('wallpaperengine')}
+    b.append(h('p','','Animated wallpapers live in the Wallpaper Engine app.'),go)
+    go.style.marginTop='12px'
+    return[a,b]
+  },
+  system(){
+    const a=card('sound','Sound')
+    a.append(range('Ambient volume',0,100,os.volume(),n=>os.setVolume(n)))
+    const l=h('div','line'),lb=h('label','','Mute ambient')
+    l.append(lb,toggle(os.muted(),v=>os.setMuted(v)))
+    a.append(l)
+    const b=card('sun','Display')
+    b.append(range('Brightness',25,100,os.brightness(),n=>os.setBrightness(n)))
+    const c=card('','Reset')
+    const r=h('button','btn warn','Reset desktop'),sure=[false]
+    r.onclick=()=>{if(sure[0])os.reset();else{sure[0]=true;r.textContent='Click again to reset icons, dock and wallpaper'}}
+    c.append(h('p','','Puts the dock, icons, wallpaper and privacy options back to default.'),r)
+    r.style.marginTop='12px'
+    return[a,b,c]
+  },
+  privacy(){
+    const a=card('eye','Tab Disguise')
+    a.append(seg(os.cloaks,os.cloak(),id=>os.setCloak(id)))
+    const row=h('div','row2')
+    const k=h('div','card'),kt=h('h2');kt.innerHTML=svg('key');kt.append(document.createTextNode('Panic Key'))
+    const kb=h('button','key',os.panic())
+    kb.onclick=()=>{
+      kb.textContent='press a key';kb.classList.add('wait')
+      const got=e=>{
+        e.preventDefault();e.stopImmediatePropagation()
+        document.removeEventListener('keydown',got,true)
+        if(e.key!=='Escape')os.setPanic(e.key)
+        kb.textContent=os.panic();kb.classList.remove('wait')
+      }
+      document.addEventListener('keydown',got,true)
+    }
+    k.append(kt,kb)
+    const x=h('div','card'),xt=h('h2');xt.innerHTML=svg('exit');xt.append(document.createTextNode('Confirm Exit'))
+    x.append(xt,toggle(os.confirmexit(),v=>os.setConfirmExit(v)))
+    row.append(k,x)
+    return[a,row]
+  },
+  apps(){
+    const a=card('apps','Installed apps')
+    Object.values(os.apps).filter(p=>os.installed(p.id)).forEach(p=>{
+      const r=h('div','approw'),im=h('img'),info=h('div'),open=h('button','btn','Open')
+      im.src=at(p.icon);im.alt=''
+      info.append(h('b','',p.title),h('small','',p.blurb||''))
+      open.onclick=()=>os.open(p.id)
+      const where=seg([{id:'dock',name:'Dock'},{id:'desk',name:'Desktop'}],os.where(p.id),to=>os.send(p.id,to))
+      r.append(im,info,where,open);a.appendChild(r)
+    })
+    return[a]
+  }
+}
+const order=[['dock','Dock'],['walls','Walls'],['system','System'],['privacy','Privacy'],['apps','Apps']]
+function show(id){
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))
+  ttl.textContent=order.find(o=>o[0]===id)[1]
+  panel.textContent='';views[id]().forEach(n=>panel.appendChild(n))
+}
+order.forEach(o=>{
+  const b=h('button');b.dataset.t=o[0];b.innerHTML=svg(o[0]);b.append(document.createTextNode(o[1]))
+  b.onclick=()=>show(o[0]);tabs.appendChild(b)
+})
+show('dock')
+</script>
+</body>
+</html>

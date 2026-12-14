@@ -1,0 +1,63 @@
+{
+  "apps": [
+    {
+      "title": "App Store",
+      "icon": "assets/Apps/AppStore/icon.png",
+      "code": "assets/Apps/AppStore/index.html",
+      "blurb": "Get apps.",
+      "theme": "lt",
+      "preinstalled": true
+    },
+    {
+      "title": "Settings",
+      "icon": "assets/Apps/Settings/icon.png",
+      "code": "assets/Apps/Settings/index.html",
+      "blurb": "Volume, brightness and reset.",
+      "preinstalled": true,
+      "size": [
+        480,
+        520
+      ]
+    },
+    {
+      "title": "Steam",
+      "icon": "assets/Apps/Steam/icon.png",
+      "code": "assets/Apps/Steam/index.html",
+      "blurb": "Every game in one library.",
+      "size": [
+        1000,
+        660
+      ]
+    },
+    {
+      "title": "Wallpaper Engine",
+      "icon": "assets/Apps/WallpaperEngine/icon.png",
+      "code": "assets/Apps/WallpaperEngine/index.html",
+      "blurb": "Live and still wallpapers.",
+      "size": [
+        920,
+        620
+      ]
+    },
+    {
+      "title": "AirDrop",
+      "icon": "assets/Apps/AirDrop/icon.png",
+      "code": "assets/Apps/AirDrop/index.html",
+      "blurb": "Send files with a QR code or link.",
+      "size": [
+        860,
+        620
+      ]
+    },
+    {
+      "title": "Minecraft",
+      "icon": "assets/Apps/Minecraft/icon.png",
+      "code": "assets/Apps/Minecraft/index.html",
+      "blurb": "Soon!",
+      "size": [
+        520,
+        420
+      ]
+    }
+  ]
+}

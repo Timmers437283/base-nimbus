@@ -1,0 +1,14 @@
+{
+  "music": [
+    {
+      "title": "Christmas Time Is Here",
+      "artist": "Vince Guaraldi",
+      "link": "assets/Music/1.mp3"
+    },
+    {
+      "title": "The Great Pumpkin Waltz.",
+      "artist": "Vince Guaraldi",
+      "link": "assets/Music/2.mp3"
+    }
+  ]
+}

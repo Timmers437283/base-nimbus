@@ -1,0 +1,9 @@
+{
+  "stills": [
+    { "title": "Sequoia Sunrise", "link": "assets/Wallpapers/sequoia.jpg" },
+    { "title": "El Capitan", "link": "assets/Wallpapers/elcapitan.jpg" },
+    { "title": "Golden Gate", "link": "assets/Wallpapers/goldengate.jpg" },
+    { "title": "Mojave", "link": "assets/Wallpapers/mojave.jpg" },
+    { "title": "Big Sur", "link": "assets/Wallpapers/bigsur.jpg" }
+  ]
+}

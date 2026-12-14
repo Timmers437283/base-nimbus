@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>AirShare</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}:root{--blue:#438cff;--green:#36d68a;--muted:#858b96;--border:rgba(255,255,255,.09)}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}body{font-family:Inter,sans-serif;color:#f5f6f8;background:#08090b;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}button:active,.choose-btn:active{transform:scale(.97)}
+#drop{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(39,92,164,.12),transparent 55%),#08090b}#drop.dragging{background:radial-gradient(ellipse at 50% 45%,rgba(57,136,255,.2),transparent 60%),#08090b}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:50px;gap:30px;overflow:auto;animation:viewIn .35s ease both}.hidden{display:none!important}
+@keyframes viewIn{from{opacity:0;transform:translateY(9px)}}
+.upload-icon,.file-icon{flex:none;display:grid;place-items:center;background:rgba(57,136,255,.09);border:1px solid rgba(57,136,255,.2);color:var(--blue)}
+.upload-icon{width:104px;height:104px;border-radius:29px;transition:.25s}.upload-icon svg{width:39px;height:39px;stroke-width:1.5}.dragging .upload-icon{transform:scale(1.08);background:rgba(57,136,255,.2)}
+.heading{font-size:clamp(27px,4vw,43px);font-weight:700;letter-spacing:-1.8px}.description{color:var(--muted);font-size:14px;line-height:1.8;margin-top:12px}
+.choose-btn{background:#f0f2f5;color:#111318;padding:15px 25px;border-radius:11px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.subtle{font-size:11px;color:rgba(255,255,255,.32)}.drop-hint{font-size:11px;color:rgba(255,255,255,.25)}
+#view2{flex-direction:row;gap:clamp(40px,10vw,160px)}.sender-left,.qr-section{display:flex;flex-direction:column;align-items:center;gap:19px;width:min(340px,45%)}
+.file-card{width:100%;max-width:310px;padding:35px 25px;background:rgba(20,23,29,.85);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;align-items:center}
+.file-icon{width:70px;height:70px;border-radius:19px;margin-bottom:20px}
+#badge{font-size:10px;font-weight:700;color:var(--blue);background:rgba(57,136,255,.12);padding:5px 11px;border-radius:6px;margin-bottom:13px}
+#fName{width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:650}#fSize{color:var(--muted);font-size:11px;margin-top:8px}
+.cancel-btn,.reject-btn{color:#ddd;background:rgba(255,255,255,.05);border:1px solid var(--border);cursor:pointer}.cancel-btn{border-radius:9px;padding:11px 22px;font-size:11px;font-weight:600}
+.qr-title{font-size:21px;font-weight:650}.qr-description,#copyStatus{font-size:12px;color:var(--muted)}
+.qr-frame{padding:15px;background:#fff;border-radius:18px}#qrCode,#qrCode img,#qrCode canvas{width:190px;height:190px}
+.link-box{display:flex;gap:8px;width:100%;background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:11px;padding:7px}
+#connectionLink{min-width:0;flex:1;background:transparent;border:0;outline:none;color:#aab1bd;font-size:11px;padding:8px}
+.copy-btn{width:37px;height:37px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.09);color:#fff;border:0;cursor:pointer}.copy-btn svg{width:16px}
+#paired{display:flex;flex-direction:column;align-items:center;gap:22px}
+.connected-icon{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:rgba(54,214,138,.1);color:var(--green);position:relative}
+.rip-1,.rip-2{position:absolute;inset:0;border-radius:50%;border:1px solid var(--green);animation:ripple 2.2s infinite}.rip-2{animation-delay:1.1s}
+@keyframes ripple{from{transform:scale(.8);opacity:.8}to{transform:scale(1.8);opacity:0}}
+#view3 h2{font-size:clamp(25px,3vw,34px);font-weight:700}#info{font-size:13px;color:var(--muted);margin-top:12px;max-width:350px;overflow-wrap:anywhere}
+.action-row{display:flex;gap:12px}.action-btn{border-radius:10px;padding:14px 23px;font-size:12px;font-weight:650;cursor:pointer}.accept-btn{background:var(--blue);color:#fff;border:0}
+.progress-ring{width:140px;height:140px;position:relative;flex:none}.progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.progress-ring circle{fill:transparent;stroke-width:5}
+#pCircle{stroke:var(--blue);stroke-dasharray:314.16;stroke-dashoffset:314.16}
+.progress-center{position:absolute;inset:17px;display:grid;place-items:center;border-radius:50%;background:rgba(57,136,255,.09);color:var(--blue);font-size:19px;font-weight:700}
+#pName{font-size:15px;font-weight:650;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pDetail{font-size:11px;color:var(--muted);margin-top:10px;text-transform:uppercase}
+@media(max-width:700px){.view{padding:25px}#view2{flex-direction:column;gap:20px}.sender-left,.qr-section{width:100%;gap:12px}.file-card{max-width:260px;padding:17px}#qrCode,#qrCode img,#qrCode canvas{width:135px;height:135px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
+</style></head><body>
+<main id="drop">
+<section id="view1" class="view">
+<div class="upload-icon"><i data-lucide="upload"></i></div>
+<div><h1 class="heading">Drop a file to share</h1><p class="description">Drag and drop anything here, or choose a file<br>from your device.</p></div>
+<div class="flex flex-col items-center gap-4"><label for="pick" class="choose-btn"><i data-lucide="plus" style="width:17px;height:17px"></i>Choose file</label><span class="subtle">or drag and drop</span><input type="file" id="pick" class="hidden"></div>
+<span class="drop-hint">Files are transferred directly between devices.</span>
+</section>
+<section id="view2" class="view hidden">
+<div class="sender-left"><div class="file-card"><div class="file-icon"><i data-lucide="file"></i></div><span id="badge">FILE</span><h3 id="fName"></h3><p id="fSize"></p></div><button id="cancel" class="cancel-btn">Cancel transfer</button></div>
+<div class="qr-section">
+<div id="qr" class="flex flex-col items-center gap-4"><div><h2 class="qr-title">Ready to share</h2><p class="qr-description">Scan this code with another device</p></div><div class="qr-frame"><div id="qrCode"></div></div></div>
+<div id="paired" class="hidden"><div class="connected-icon"><div class="rip-1"></div><div class="rip-2"></div><i data-lucide="smartphone"></i></div><div><h3>Device connected</h3><p class="qr-description">Preparing transfer...</p></div></div>
+<div class="link-box"><input id="connectionLink" readonly aria-label="Connection link"><button id="copyLink" class="copy-btn" title="Copy link"><i data-lucide="copy"></i></button></div>
+<span id="copyStatus">Or share the connection link</span>
+</div>
+</section>
+<section id="view3" class="view hidden"><div class="upload-icon"><i data-lucide="download"></i></div><div><h2>Incoming file</h2><p id="info">Preparing download...</p></div><div class="action-row"><button id="reject" class="action-btn reject-btn">Decline</button><button id="accept" class="action-btn accept-btn">Accept file</button></div></section>
+<section id="view4" class="view hidden"><div class="progress-ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="50" stroke="rgba(255,255,255,.08)"/><circle id="pCircle" cx="56" cy="56" r="50"/></svg><div class="progress-center"><span id="pText">0%</span></div></div><div><h3 id="pName"></h3><p id="pDetail">Transferring</p></div></section>
+</main>
+<script>
+lucide.createIcons();
+const $=id=>document.getElementById(id);
+const [view1,view2,view3,view4,pCircle,pText,pName,pDetail,qr,paired,pick,qrCode,fName,fSize,badge,connectionLink,copyLink,copyStatus,drop]=
+ ['view1','view2','view3','view4','pCircle','pText','pName','pDetail','qr','paired','pick','qrCode','fName','fSize','badge','connectionLink','copyLink','copyStatus','drop'].map($);
+let peer=null,conn=null,file=null,state={aborted:false},isRcv=false,meta=null,bufs=[],rcvSz=0;
+const hostPeerId=new URLSearchParams(location.search).get('peer');
+const isRec=location.search.includes('peer=');
+const show=v=>[view1,view2,view3,view4].forEach(x=>x.classList.toggle('hidden',x!==v));
+const toParent=m=>{try{parent.postMessage(m,'*')}catch(e){}};
+const offer=()=>conn.send(JSON.stringify({type:'start',name:file.name,size:file.size,mime:file.type||'application/octet-stream'}));
+const pairedView=on=>{qr.classList.toggle('hidden',on);paired.classList.toggle('hidden',!on)};
+
+function startPeer(){
+  if(typeof Peer==='undefined')return;
+  try{
+    peer=new Peer({config:{iceServers:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302'].map(urls=>({urls}))}});
+    peer.on('open',()=>{if(hostPeerId){isRcv=true;bindConn(conn=peer.connect(hostPeerId,{serialization:'none',reliable:true}))}});
+    peer.on('connection',c=>{conn=c;conn.serialization='none';bindConn(c)});
+  }catch(e){}
+}
+function bindConn(c){
+  c.on('open',()=>{
+    if(c.dataChannel)c.dataChannel.binaryType='arraybuffer';
+    if(!isRcv&&file){pairedView(true);offer()}
+  });
+  c.on('data',async data=>{
+    if(typeof data==='string'){
+      try{
+        const p=JSON.parse(data);
+        if(p.type==='start'){meta=p;bufs=[];rcvSz=0;state={aborted:false};show(view3);$('info').innerText=`${p.name} (${bytesText(p.size)})`}
+        if(p.type==='accept_payload'){showDynamicIsland(file.name,'Sending');setTimeout(()=>sendFile(file),300)}
+      }catch(e){}
+      return;
+    }
+    if(state.aborted||!meta)return;
+    let chunk=null;
+    if(data instanceof ArrayBuffer)chunk=data;
+    else if(ArrayBuffer.isView(data))chunk=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);
+    else if(data instanceof Blob)chunk=await data.arrayBuffer();
+    if(!chunk||!meta)return;
+    bufs.push(chunk);rcvSz+=chunk.byteLength;
+    progress(Math.min(100,Math.round(rcvSz/meta.size*100)),'Receiving');
+    if(rcvSz>=meta.size){
+      const url=URL.createObjectURL(new Blob(bufs,{type:meta.mime})),a=document.createElement('a');
+      a.href=url;a.download=meta.name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),10000);
+      done();
+    }
+  });
+  c.on('close',showError);c.on('error',showError);
+}
+$('accept').onclick=()=>{
+  if(!conn||!conn.open)return;
+  show(view4);pName.innerText=meta.name;
+  showDynamicIsland(meta.name,'Receiving');progress(0,'Receiving');
+  conn.send(JSON.stringify({type:'accept_payload'}));
+};
+function progress(percent,status){
+  pText.innerText=percent+'%';
+  pCircle.style.strokeDashoffset=314.16-percent/100*314.16;
+  pDetail.innerText=percent>=100?'Done':`${status} — ${percent}%`;
+  try{
+    const d=parent.document,bar=d.getElementById('island-progress-bar'),pct=d.getElementById('island-pct'),det=d.getElementById('island-detail');
+    if(bar)bar.style.width=percent+'%';
+    if(pct)pct.innerText=percent+'%';
+    if(det)det.innerText=`${status} — ${percent}%`;
+  }catch(e){}
+  toParent({type:'ISLAND_PROGRESS',percent,detail:`${status} — ${percent}%`});
+}
+async function sendFile(f){
+  if(!conn||!conn.open)return;
+  let offset=0;
+  show(view4);pName.innerText=f.name;progress(0,'Sending');
+  try{
+    while(offset<f.size&&!state.aborted){
+      if(conn.dataChannel&&conn.dataChannel.bufferedAmount>65535){await new Promise(r=>setTimeout(r,10));continue}
+      const buf=await f.slice(offset,offset+16384).arrayBuffer();
+      if(!conn||!conn.open)break;
+      conn.send(buf);offset+=buf.byteLength;
+      progress(Math.min(100,Math.round(offset/f.size*100)),'Sending');
+    }
+    if(!state.aborted&&offset>=f.size)done();
+  }catch(e){showError()}
+}
+function showDynamicIsland(name,type){
+  if(isRec)return;
+  const safe=name.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  toParent({type:'DISPLAYOVER',html:`<div id="apple-dynamic-island" style="position:fixed;top:20px;left:50%;transform:translateX(-50%) scale(.85);opacity:0;animation:islandEnter .4s forwards;background:#000;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:10px 16px;color:#fff;display:flex;align-items:center;gap:12px;width:330px;z-index:9000">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3988ff" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="#3988ff"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M19.07 4.93a10 10 0 0 1 0 14.14M7.76 16.24a6 6 0 0 1 0-8.49M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>
+<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;font-size:11px;font-weight:600"><div style="flex:1;overflow:hidden;white-space:nowrap">${safe}</div><span id="island-pct" style="color:#3988ff">0%</span></div>
+<div id="island-detail" style="font-size:8.5px;color:#888;text-transform:uppercase">${type}</div><div style="height:3px;background:#222"><div id="island-progress-bar" style="width:0;height:100%;background:#3988ff"></div></div></div>
+<button onclick="window.postMessage({type:'CANCEL_VIA_OVERLAY'},'*')" aria-label="Cancel" style="border:0;border-radius:50%;width:22px;height:22px;background:#222;color:#fff">×</button></div>`});
+}
+addEventListener('message',e=>{if(e.data&&e.data.type==='CANCEL_VIA_OVERLAY')abort()});
+function hideDynamicIsland(){
+  if(!isRec)toParent({type:'ISLAND_COMPLETE'});
+  setTimeout(()=>toParent({type:'DISPLAYOVER',html:''}),350);
+}
+function abort(){state.aborted=true;hideDynamicIsland();reset()}
+function showError(){if(!isRec)toParent({type:'ISLAND_ERROR'});setTimeout(reset,2500)}
+function done(){
+  hideDynamicIsland();
+  toParent({type:'NOTI',title:file?'Sent':'Received',body:`${file?file.name:meta?meta.name:'File'} transferred successfully.`,appId:'airshare'});
+  resetState();
+}
+function bytesText(b){
+  if(!b)return '0 Bytes';
+  const i=Math.floor(Math.log(b)/Math.log(1024));
+  return parseFloat((b/1024**i).toFixed(2))+' '+['Bytes','KB','MB','GB'][i];
+}
+function setFile(f){
+  file=f;state={aborted:false};
+  fName.innerText=f.name;fSize.innerText=bytesText(f.size);
+  const s=f.name.split('.');badge.innerText=s.length>1?s.pop().toUpperCase():'FILE';
+  show(view2);
+  if(conn&&conn.open){pairedView(true);offer();return}
+  if(!peer||peer.destroyed||peer.disconnected)startPeer();
+  const link=()=>{
+    if(!peer||!peer.id)return;
+    const u=location.origin+location.pathname+'?peer='+encodeURIComponent(peer.id);
+    connectionLink.value=u;qrCode.innerHTML='';
+    new QRCode(qrCode,{text:u,width:190,height:190,colorDark:'#08090b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  };
+  if(peer&&peer.id)link();else if(peer)peer.once('open',link);
+}
+const icon=n=>{copyLink.innerHTML=`<i data-lucide="${n}"></i>`;lucide.createIcons()};
+copyLink.onclick=async()=>{
+  if(!connectionLink.value)return;
+  try{await navigator.clipboard.writeText(connectionLink.value)}catch(e){connectionLink.select();document.execCommand('copy')}
+  copyStatus.innerText='Link copied!';icon('check');
+  setTimeout(()=>{copyStatus.innerText='Or share the connection link';icon('copy')},2000);
+};
+pick.onchange=e=>{if(e.target.files.length)setFile(e.target.files[0]);pick.value=''};
+addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('dragging')});
+addEventListener('dragleave',e=>{if(!e.clientX&&!e.clientY)drop.classList.remove('dragging')});
+addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('dragging');if(e.dataTransfer.files.length)setFile(e.dataTransfer.files[0])});
+function resetState(){
+  file=null;bufs=[];meta=null;rcvSz=0;state={aborted:false};
+  show(view1);pairedView(false);connectionLink.value='';
+  if(conn&&conn.open)return;
+  if(conn){conn.close();conn=null}
+  if(!peer||peer.destroyed||peer.disconnected)startPeer();
+}
+function reset(){
+  resetState();
+  if(conn){conn.close();conn=null}
+  if(location.search)history.pushState({},document.title,location.pathname);
+}
+$('cancel').onclick=abort;
+startPeer();
+</script></body></html>
