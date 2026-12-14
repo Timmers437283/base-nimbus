@@ -2,339 +2,255 @@
   "games": [
     {
       "title": "Cookie Clicker",
-      "cover": "Games/CC/icon.png",
-      "url": "Games/CC/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/CC/icon.png",
+      "url": "../Games/CC/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "10 Minutes Till' Dawn",
-      "cover": "Games/10m/icon.png",
-      "url": "Games/10m/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/10m/icon.png",
+      "url": "../Games/10m/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "60 Seconds: Re-atomized! Web-port",
-      "cover": "Games/60s/icon.png",
-      "url": "Games/60s/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/60s/icon.png",
+      "url": "../Games/60s/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "-3",
-      "cover": "Games/m3/icon.png",
-      "url": "Games/m3/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/m3/icon.png",
+      "url": "../Games/m3/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "-B",
-      "cover": "Games/mb/icon.png",
-      "url": "Games/mb/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/mb/icon.png",
+      "url": "../Games/mb/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "1",
-      "cover": "Games/1/icon.png",
-      "url": "Games/1/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/1/icon.png",
+      "url": "../Games/1/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "2048 Cupcakes!",
-      "cover": "Games/2048cupcakes/icon.png",
-      "url": "Games/2048cupcakes/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/2048cupcakes/icon.png",
+      "url": "../Games/2048cupcakes/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "2DOOM",
-      "cover": "Games/2doom/icon.png",
-      "url": "Games/2doom/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/2doom/icon.png",
+      "url": "../Games/2doom/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Toon Town! Web-port",
-      "cover": "Games/TT/icon.png",
-      "url": "Games/TT/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/TT/icon.png",
+      "url": "../Games/TT/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "60 Seconds Burger Run!",
-      "cover": "Games/60sbr/icon.png",
-      "url": "Games/60sbr/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/60sbr/icon.png",
+      "url": "../Games/60sbr/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Human Fall Flat! Web-port",
-      "cover": "Games/HFF/icon.png",
-      "url": "Games/HFF/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/HFF/icon.png",
+      "url": "../Games/HFF/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Plants vs. Zombies Fusion! Web-port",
-      "cover": "Games/PVZF/icon.png",
-      "url": "Games/PVZF/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/PVZF/icon.png",
+      "url": "../Games/PVZF/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Angry Birds Epic: Web-port",
-      "cover": "Games/AbE/icon.png",
-      "url": "Games/AbE/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/AbE/icon.png",
+      "url": "../Games/AbE/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Kindergarten! Web-port",
-      "cover": "Games/K1/icon.png",
-      "url": "Games/K1/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/K1/icon.png",
+      "url": "../Games/K1/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Kindergarten 2! Web-port",
-      "cover": "Games/K2/icon.png",
-      "url": "Games/K2/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/K2/icon.png",
+      "url": "../Games/K2/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Kindergarten 3! Web-port",
-      "cover": "Games/K3/icon.png",
-      "url": "Games/K3/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/K3/icon.png",
+      "url": "../Games/K3/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Angry Birds",
-      "cover": "Games/AB/icon.png",
-      "url": "Games/AB/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/AB/icon.png",
+      "url": "../Games/AB/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Angry Birds 2: Web-port",
-      "cover": "Games/AB2/icon.png",
-      "url": "Games/AB2/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/AB2/icon.png",
+      "url": "../Games/AB2/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Angry Birds Star Wars: Web-port",
-      "cover": "Games/ABSW/icon.png",
-      "url": "Games/ABSW/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/ABSW/icon.png",
+      "url": "../Games/ABSW/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Angry Birds Star Wars II: Web-port",
-      "cover": "Games/ABSW2/icon.png",
-      "url": "Games/ABSW2/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/ABSW2/icon.png",
+      "url": "../Games/ABSW2/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Angry Birds Rio: Web-port",
-      "cover": "Games/ABR/icon.png",
-      "url": "Games/ABR/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/ABR/icon.png",
+      "url": "../Games/ABR/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "A Dance of Fire and Ice: Web-port",
-      "cover": "Games/ADOFAI/icon.png",
-      "url": "Games/ADOFAI/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/ADOFAI/icon.png",
+      "url": "../Games/ADOFAI/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Bloons TD6: Web-port",
-      "cover": "Games/BTD6/icon.png",
-      "url": "Games/BTD6/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/BTD6/icon.png",
+      "url": "../Games/BTD6/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "A Dark Room",
-      "cover": "Games/ADR/icon.png",
-      "url": "Games/ADR/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/ADR/icon.png",
+      "url": "../Games/ADR/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "A Day in the Office",
-      "cover": "Games/ADITO/icon.png",
-      "url": "Games/ADITO/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/ADITO/icon.png",
+      "url": "../Games/ADITO/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Advent Neon",
-      "cover": "Games/AN/icon.png",
-      "url": "Games/AN/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/AN/icon.png",
+      "url": "../Games/AN/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Adventure Capitalist",
-      "cover": "Games/AC/icon.png",
-      "url": "Games/AC/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/AC/icon.png",
+      "url": "../Games/AC/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Ages of Conflict!",
-      "cover": "Games/AOC/icon.png",
-      "url": "Games/AOC/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/AOC/icon.png",
+      "url": "../Games/AOC/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Bacon May Die!",
-      "cover": "Games/BMD/icon.png",
-      "url": "Games/BMD/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/BMD/icon.png",
+      "url": "../Games/BMD/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Bad Monday!",
-      "cover": "Games/BM/icon.png",
-      "url": "Games/BM/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/BM/icon.png",
+      "url": "../Games/BM/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Bad Parenting: Web-port",
-      "cover": "Games/BP/icon.png",
-      "url": "Games/BP/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/BP/icon.png",
+      "url": "../Games/BP/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Bad Piggies: Web-port",
-      "cover": "Games/bap/icon.png",
-      "url": "Games/bap/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/bap/icon.png",
+      "url": "../Games/bap/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Baldi's Basics: Web-port",
-      "cover": "Games/BB/icon.png",
-      "url": "Games/BB/index.html",
-      "tags": {
-        "Webport": true
-      }
+      "cover": "../Games/BB/icon.png",
+      "url": "../Games/BB/index.html",
+      "tags": { "Webport": true }
     },
     {
       "title": "Deep Dive Community / Krillion",
-      "cover": "Games/KR/icon.png",
-      "url": "Games/KR/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/KR/icon.png",
+      "url": "../Games/KR/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's",
-      "cover": "Games/FNAF/icon.png",
-      "url": "Games/FNAF/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAF/icon.png",
+      "url": "../Games/FNAF/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's 2",
-      "cover": "Games/FNAF2/icon.png",
-      "url": "Games/FNAF2/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAF2/icon.png",
+      "url": "../Games/FNAF2/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's 3",
-      "cover": "Games/FNAF3/icon.png",
-      "url": "Games/FNAF3/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAF3/icon.png",
+      "url": "../Games/FNAF3/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's 4",
-      "cover": "Games/FNAF4/icon.png",
-      "url": "Games/FNAF4/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAF4/icon.png",
+      "url": "../Games/FNAF4/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's 4 Halloween",
-      "cover": "Games/FNAF4H/icon.png",
-      "url": "Games/FNAF4H/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAF4H/icon.png",
+      "url": "../Games/FNAF4H/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's Pizzeria Simulator",
-      "cover": "Games/FNAFPS/icon.png",
-      "url": "Games/FNAFPS/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAFPS/icon.png",
+      "url": "../Games/FNAFPS/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's Ultimate Custom Night",
-      "cover": "Games/FNAFUCN/icon.png",
-      "url": "Games/FNAFUCN/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAFUCN/icon.png",
+      "url": "../Games/FNAFUCN/index.html",
+      "tags": { "Webport": false }
     },
     {
       "title": "Five Nights at Freddy's Sister Location",
-      "cover": "Games/FNAFSL/icon.png",
-      "url": "Games/FNAFSL/index.html",
-      "tags": {
-        "Webport": false
-      }
+      "cover": "../Games/FNAFSL/icon.png",
+      "url": "../Games/FNAFSL/index.html",
+      "tags": { "Webport": false }
     }
   ]
 }
