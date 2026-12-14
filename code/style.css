@@ -149,7 +149,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 #launch,.di{position:relative;width:var(--di);height:var(--di);flex:none;border:0;padding:0;background:none;border-radius:22.5%;display:grid;place-items:center;touch-action:none;transition:transform .14s cubic-bezier(.3,1.5,.5,1)}
 #launch{background:rgba(255,255,255,.1)}
 #launch.on,#launch:hover{background:rgba(255,255,255,.2)}
-#launch svg{width:52%;height:52%;fill:#ff8a4c;stroke:none}
+#launch svg{width:52%;height:52%;fill:#fff;stroke:none}
 .di img{width:100%;height:100%;border-radius:22.5%;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.35)}
 .di:hover,#launch:hover{transform:scale(1.14)}
 .di.away{opacity:.25}
@@ -190,3 +190,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 #snap[hidden]{display:none}
 #dock,#clock{transition:opacity .5s}
 body.locked #dock,body.locked #clock{opacity:0;pointer-events:none}
+.win.full{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;z-index:1200!important;animation:none}
+.win.full header{position:absolute;top:0;left:0;right:0;z-index:2;transform:translateY(-100%);transition:transform .18s}
+body.showtop .win.full header{transform:none}
+.win.full .body{position:absolute;inset:0}
+.win.full .rz{display:none}
+#hztop,#hzdock{position:fixed;z-index:1250;display:none}
+body.gamefull #hztop,body.gamefull #hzdock{display:block}
+#hztop{top:0;left:0;right:0;height:6px}
+#hzdock[data-side=bottom]{left:30%;width:40%;bottom:0;height:6px}
+#hzdock[data-side=top]{left:30%;width:40%;top:6px;height:6px}
+#hzdock[data-side=left]{left:0;width:6px;top:30%;height:40%}
+#hzdock[data-side=right]{right:0;width:6px;top:30%;height:40%}
+body.gamefull #dock{opacity:0;pointer-events:none;transition:opacity .18s}
+body.gamefull.showdock #dock{opacity:1;pointer-events:auto}
+body.gamefull:not(.showtop) #clock{opacity:0}
