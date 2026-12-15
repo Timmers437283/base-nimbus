@@ -1,9 +1,9 @@
 [
   {
     "type": "book",
-    "title": "Example Book",
-    "cover": "covers/example-book.jpg",
-    "link": "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing"
+    "title": "The Wild Robot",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqKyESoLq3sQcVw9PSnU4GVB_Urg7SkK_XcCCw9_2VCKwTLfH4QM-7D3j_&s=10",
+    "link": "https://drive.google.com/file/d/1xT_JIGb0WCEoZDQ-O_y_9kFNKz_izlt7/view"
   },
   {
     "type": "comic",
