@@ -58,6 +58,16 @@
         520,
         420
       ]
+    },
+    {
+      "title": "Mango Leaf",
+      "icon": "assets/Apps/MangoLeaf/icon.png",
+      "code": "assets/Apps/MangoLeaf/index.html",
+      "blurb": "Read books, comics, and manga for free!",
+      "size": [
+        520,
+        420
+      ]
     }
   ]
 }
